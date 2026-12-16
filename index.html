@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi Registro de Estudio</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6fb;
+      color: #1f2937;
+      max-width: 700px;
+      margin: 40px auto;
+      padding: 0 16px;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      margin-bottom: 20px;
+    }
+    h1 {
+      margin-top: 0;
+      font-size: 1.6rem;
+    }
+    .resumen {
+      background: #eef2ff;
+      color: #3730a3;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-weight: bold;
+      margin-bottom: 16px;
+    }
+    .fila {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    input, button {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.95rem;
+    }
+    input[type="text"] {
+      flex: 2;
+      min-width: 180px;
+    }
+    input[type="number"] {
+      width: 110px;
+    }
+    button.principal {
+      background: #4f46e5;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button.principal:hover {
+      background: #4338ca;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #e5e7eb;
+      gap: 12px;
+    }
+    li:last-child {
+      border-bottom: none;
+    }
+    .borrar {
+      background: #fee2e2;
+      color: #991b1b;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>📚 Mi Registro de Estudio</h1>
+    <p>Apunta cada sesión para ver cuánto vas avanzando.</p>
+    <div class="resumen" id="resumen">Total acumulado: 0 minutos (0,0 horas)</div>
+
+    <form id="form-estudio">
+      <div class="fila">
+        <input type="text" id="tema" placeholder="¿Qué has estudiado? (ej. Gramática, Listening...)" required />
+        <input type="number" id="minutos" placeholder="Minutos" min="1" max="1440" required />
+        <button type="submit" class="principal">Añadir</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>Sesiones guardadas</h2>
+    <ul id="lista-sesiones"></ul>
+  </div>
+
+  <script>
+    const form = document.getElementById("form-estudio");
+    const temaInput = document.getElementById("tema");
+    const minutosInput = document.getElementById("minutos");
+    const lista = document.getElementById("lista-sesiones");
+    const resumen = document.getElementById("resumen");
+
+    let sesiones = JSON.parse(localStorage.getItem("sesionesEstudio") || "[]");
+
+    function guardarYRenderizar() {
+      localStorage.setItem("sesionesEstudio", JSON.stringify(sesiones));
+      lista.innerHTML = "";
+      let totalMin = 0;
+
+      sesiones.forEach((s, index) => {
+        totalMin += Number(s.minutos);
+        const li = document.createElement("li");
+        li.innerHTML = `
+          <div>
+            <strong>${s.tema}</strong> — <span>${s.minutos} min</span>
+            <br><small style="color:#6b7280;">${s.fecha}</small>
+          </div>
+          <button class="borrar" onclick="borrarSesion(${index})">Borrar</button>
+        `;
+        lista.appendChild(li);
+      });
+
+      const horas = (totalMin / 60).toFixed(1).replace(".", ",");
+      resumen.textContent = `Total acumulado: ${totalMin} minutos (${horas} horas)`;
+    }
+
+    window.borrarSesion = function(index) {
+      sesiones.splice(index, 1);
+      guardarYRenderizar();
+    };
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const tema = temaInput.value.trim();
+      const minutos = Number(minutosInput.value);
+      if (!tema || minutos <= 0) return;
+
+      const fecha = new Date().toLocaleDateString("es-ES", {
+        day: "2-digit",
+        month: "short"
+      });
+
+      sesiones.unshift({ tema, minutos, fecha });
+      temaInput.value = "";
+      minutosInput.value = "";
+      temaInput.focus();
+      guardarYRenderizar();
+    });
+
+    guardarYRenderizar();
+  </script>
+</body>
+</html>
