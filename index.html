@@ -5,165 +5,294 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mi Registro de Estudio</title>
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f4f6fb;
-      color: #1f2937;
-      max-width: 700px;
-      margin: 40px auto;
-      padding: 0 16px;
+    :root {
+      --bg: #f4f1fa;
+      --card: #ffffff;
+      --primary: #6d4aff;
+      --primary-hover: #5835eb;
+      --text: #241e38;
+      --muted: #6c6484;
+      --accent-bg: #efeaff;
+      --border: #e4def5;
+      --danger: #d9485f;
     }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, #f4f1fa 0%, #eae4f7 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 32px 16px;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
     .card {
-      background: #ffffff;
-      border-radius: 12px;
-      padding: 20px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(68, 43, 145, 0.08);
       margin-bottom: 20px;
     }
-    h1 {
-      margin-top: 0;
-      font-size: 1.6rem;
-    }
-    .resumen {
-      background: #eef2ff;
-      color: #3730a3;
-      padding: 12px 16px;
-      border-radius: 8px;
-      font-weight: bold;
-      margin-bottom: 16px;
-    }
-    .fila {
+
+    .header {
       display: flex;
-      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 8px;
+    }
+
+    .badge-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--accent-bg);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.7rem;
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      color: var(--muted);
+    }
+
+    .total-box {
+      margin-top: 18px;
+      background: var(--accent-bg);
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-weight: 600;
+      color: var(--primary-hover);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 120px auto;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-top: 18px;
     }
-    input, button {
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid #cbd5e1;
-      font-size: 0.95rem;
+
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid #d5cde9;
+      font-size: 1rem;
+      color: var(--text);
+      outline: none;
     }
-    input[type="text"] {
-      flex: 2;
-      min-width: 180px;
+
+    input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(109, 74, 255, 0.14);
     }
-    input[type="number"] {
-      width: 110px;
-    }
-    button.principal {
-      background: #4f46e5;
-      color: white;
+
+    button {
+      padding: 12px 18px;
       border: none;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.98rem;
       cursor: pointer;
-      font-weight: bold;
+      transition: background 0.2s ease, transform 0.1s ease;
     }
-    button.principal:hover {
-      background: #4338ca;
+
+    button:hover {
+      background: var(--primary-hover);
     }
-    ul {
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.2rem;
+    }
+
+    .session-list {
       list-style: none;
       padding: 0;
       margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
-    li {
+
+    .session-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 0;
-      border-bottom: 1px solid #e5e7eb;
       gap: 12px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: #faf8ff;
+      border: 1px solid var(--border);
     }
-    li:last-child {
-      border-bottom: none;
+
+    .session-topic {
+      font-weight: 600;
     }
-    .borrar {
-      background: #fee2e2;
-      color: #991b1b;
-      border: none;
-      padding: 6px 10px;
-      border-radius: 6px;
-      cursor: pointer;
+
+    .session-meta {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .delete-btn {
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid #f3c6cf;
+      padding: 7px 11px;
+      border-radius: 10px;
       font-size: 0.85rem;
+    }
+
+    .delete-btn:hover {
+      background: #fff0f3;
+    }
+
+    .empty {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    @media (max-width: 600px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>📚 Mi Registro de Estudio</h1>
-    <p>Apunta cada sesión para ver cuánto vas avanzando.</p>
-    <div class="resumen" id="resumen">Total acumulado: 0 minutos (0,0 horas)</div>
-
-    <form id="form-estudio">
-      <div class="fila">
-        <input type="text" id="tema" placeholder="¿Qué has estudiado? (ej. Gramática, Listening...)" required />
-        <input type="number" id="minutos" placeholder="Minutos" min="1" max="1440" required />
-        <button type="submit" class="principal">Añadir</button>
+  <div class="container">
+    <div class="card">
+      <div class="header">
+        <div class="badge-icon">📚</div>
+        <div>
+          <h1>Mi Registro de Estudio</h1>
+          <p class="subtitle">Apunta cada sesión para ver cuánto vas avanzando.</p>
+        </div>
       </div>
-    </form>
-  </div>
 
-  <div class="card">
-    <h2>Sesiones guardadas</h2>
-    <ul id="lista-sesiones"></ul>
+      <div class="total-box" id="totalBox">
+        ⏱️ Total acumulado: 0 minutos (0,0 horas)
+      </div>
+
+      <form class="form-row" id="studyForm">
+        <input
+          type="text"
+          id="topicInput"
+          placeholder="¿Qué has estudiado? (ej. Gramática, Listening...)"
+          required
+        />
+        <input
+          type="number"
+          id="minutesInput"
+          placeholder="Minutos"
+          min="1"
+          required
+        />
+        <button type="submit">➕ Añadir</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>🗂️ Sesiones guardadas</h2>
+      <ul class="session-list" id="sessionList"></ul>
+    </div>
   </div>
 
   <script>
-    const form = document.getElementById("form-estudio");
-    const temaInput = document.getElementById("tema");
-    const minutosInput = document.getElementById("minutos");
-    const lista = document.getElementById("lista-sesiones");
-    const resumen = document.getElementById("resumen");
+    const STORAGE_KEY = "mi_registro_estudio_sesiones_v1";
+    const form = document.getElementById("studyForm");
+    const topicInput = document.getElementById("topicInput");
+    const minutesInput = document.getElementById("minutesInput");
+    const sessionList = document.getElementById("sessionList");
+    const totalBox = document.getElementById("totalBox");
 
-    let sesiones = JSON.parse(localStorage.getItem("sesionesEstudio") || "[]");
+    let sessions = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
 
-    function guardarYRenderizar() {
-      localStorage.setItem("sesionesEstudio", JSON.stringify(sesiones));
-      lista.innerHTML = "";
-      let totalMin = 0;
-
-      sesiones.forEach((s, index) => {
-        totalMin += Number(s.minutos);
-        const li = document.createElement("li");
-        li.innerHTML = `
-          <div>
-            <strong>${s.tema}</strong> — <span>${s.minutos} min</span>
-            <br><small style="color:#6b7280;">${s.fecha}</small>
-          </div>
-          <button class="borrar" onclick="borrarSesion(${index})">Borrar</button>
-        `;
-        lista.appendChild(li);
-      });
-
-      const horas = (totalMin / 60).toFixed(1).replace(".", ",");
-      resumen.textContent = `Total acumulado: ${totalMin} minutos (${horas} horas)`;
+    function saveAndRender() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(sessions));
+      render();
     }
 
-    window.borrarSesion = function(index) {
-      sesiones.splice(index, 1);
-      guardarYRenderizar();
-    };
+    function deleteSession(id) {
+      sessions = sessions.filter((s) => s.id !== id);
+      saveAndRender();
+    }
+
+    function render() {
+      const totalMinutes = sessions.reduce((acc, s) => acc + Number(s.minutes || 0), 0);
+      const totalHours = (totalMinutes / 60).toFixed(1).replace(".", ",");
+      totalBox.innerHTML = `⏱️ Total acumulado: ${totalMinutes} minutos (${totalHours} horas)`;
+
+      if (sessions.length === 0) {
+        sessionList.innerHTML = `<p class="empty">Todavía no has añadido ninguna sesión. ¡Empieza arriba!</p>`;
+        return;
+      }
+
+      sessionList.innerHTML = sessions
+        .map(
+          (s) => `
+          <li class="session-item">
+            <div>
+              <div class="session-topic">✅ ${escapeHtml(s.topic)}</div>
+              <div class="session-meta">${s.minutes} minutos</div>
+            </div>
+            <button class="delete-btn" type="button" onclick="deleteSession(${s.id})">Borrar</button>
+          </li>
+        `
+        )
+        .join("");
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML;
+    }
 
     form.addEventListener("submit", (e) => {
       e.preventDefault();
-      const tema = temaInput.value.trim();
-      const minutos = Number(minutosInput.value);
-      if (!tema || minutos <= 0) return;
+      const topic = topicInput.value.trim();
+      const minutes = parseInt(minutesInput.value, 10);
+      if (!topic || isNaN(minutes) || minutes <= 0) return;
 
-      const fecha = new Date().toLocaleDateString("es-ES", {
-        day: "2-digit",
-        month: "short"
+      sessions.unshift({
+        id: Date.now(),
+        topic,
+        minutes
       });
 
-      sesiones.unshift({ tema, minutos, fecha });
-      temaInput.value = "";
-      minutosInput.value = "";
-      temaInput.focus();
-      guardarYRenderizar();
+      topicInput.value = "";
+      minutesInput.value = "";
+      topicInput.focus();
+      saveAndRender();
     });
 
-    guardarYRenderizar();
+    render();
   </script>
 </body>
 </html>
-
